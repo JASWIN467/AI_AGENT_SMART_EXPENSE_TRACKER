@@ -1,0 +1,33 @@
+# Secrets - never commit
+.env
+.env.local
+*.env
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+
+# Uploads
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
