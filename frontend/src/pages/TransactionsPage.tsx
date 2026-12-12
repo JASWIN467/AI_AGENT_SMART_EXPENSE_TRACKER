@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { incomeApi, expenseApi } from '../services/api';
-import { Income, Expense, IncomeCategory, ExpenseCategory, PaymentMethod } from '../types';
-import { Card, CardContent, CardHeader, Button, Input, Select, Modal, Badge, Toast } from '../components/ui';
+import type { Income, Expense, IncomeCategory, ExpenseCategory, PaymentMethod } from '../types';
+import { Card, CardContent, Button, Input, Select, Modal, Badge, Toast } from '../components/ui';
 import { Plus, Pencil, Trash2, TrendingUp, TrendingDown } from 'lucide-react';
 
 const INCOME_CATEGORIES: IncomeCategory[] = ['SALARY','FREELANCING','BUSINESS','INVESTMENTS','OTHER'];

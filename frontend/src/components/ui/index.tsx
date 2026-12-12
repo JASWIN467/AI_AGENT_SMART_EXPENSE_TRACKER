@@ -1,4 +1,5 @@
-import { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, forwardRef } from 'react';
+import { forwardRef } from 'react';
+import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes } from 'react';
 import { clsx } from 'clsx';
 
 // ---- Card ----

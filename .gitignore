@@ -9,8 +9,9 @@ backend/target/
 *.jar
 *.war
 
-# Uploads
+# Uploads & Local DB
 uploads/
+data/
 
 # IDE
 .idea/

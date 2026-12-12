@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { budgetApi } from '../services/api';
-import { Budget, ExpenseCategory } from '../types';
-import { Card, CardContent, CardHeader, Button, Input, Select, Modal, Badge, ProgressBar, Toast } from '../components/ui';
+import type { Budget, ExpenseCategory } from '../types';
+import { Card, CardContent, Button, Input, Select, Modal, Badge, ProgressBar, Toast } from '../components/ui';
 import { Plus, Pencil, Trash2, AlertTriangle } from 'lucide-react';
 
 const CATEGORIES: ExpenseCategory[] = ['FOOD','TRANSPORTATION','SHOPPING','EDUCATION','HEALTHCARE','ENTERTAINMENT','BILLS','RENT','TRAVEL','OTHER'];

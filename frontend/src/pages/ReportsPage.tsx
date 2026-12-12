@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { reportApi, dashboardApi } from '../services/api';
+import { reportApi } from '../services/api';
 import { Card, CardContent, CardHeader, Button, Select, Toast } from '../components/ui';
 import { Download, FileText, FileSpreadsheet } from 'lucide-react';
 

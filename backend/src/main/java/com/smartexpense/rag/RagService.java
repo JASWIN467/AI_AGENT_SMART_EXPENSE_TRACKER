@@ -83,10 +83,12 @@ public class RagService {
     private List<Document> retrieveRelevantDocs(String userId, String question) {
         try {
             FilterExpressionBuilder b = new FilterExpressionBuilder();
-            SearchRequest searchRequest = SearchRequest.query(question)
-                    .withTopK(TOP_K)
-                    .withSimilarityThreshold(RELEVANCE_THRESHOLD)
-                    .withFilterExpression(b.eq("userId", userId).build());
+            SearchRequest searchRequest = SearchRequest.builder()
+                    .query(question)
+                    .topK(TOP_K)
+                    .similarityThreshold(RELEVANCE_THRESHOLD)
+                    .filterExpression(b.eq("userId", userId).build())
+                    .build();
             return vectorStore.similaritySearch(searchRequest);
         } catch (Exception e) {
             log.warn("Vector search failed: {}", e.getMessage());
@@ -194,5 +196,43 @@ public class RagService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         return conversationRepository.findByUserIdOrderByCreatedAtDesc(user.getId());
+    }
+
+    // ---- Reusable helpers for AgentService & FinancialTools ----
+
+    public List<Document> searchDocuments(String userId, String query) {
+        return retrieveRelevantDocs(userId, query);
+    }
+
+    public String formatDocumentContext(List<Document> docs) {
+        return buildDocumentContext(docs);
+    }
+
+    public String formatSources(List<Document> docs) {
+        return extractSources(docs);
+    }
+
+    @Transactional
+    public ChatConversation resolveConversation(User user, Long conversationId, String initialQuestion) {
+        if (conversationId != null) {
+            return conversationRepository.findByIdAndUserId(conversationId, user.getId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Conversation not found"));
+        }
+        String title = initialQuestion.length() > 50
+                ? initialQuestion.substring(0, 50) + "..." : initialQuestion;
+        ChatConversation conv = ChatConversation.builder().user(user).title(title).build();
+        return conversationRepository.save(conv);
+    }
+
+    @Transactional
+    public void appendMessage(ChatConversation conversation, ChatMessage.MessageRole role, String content, String sources) {
+        ChatMessage msg = ChatMessage.builder()
+                .conversation(conversation)
+                .role(role)
+                .content(content)
+                .sources(sources)
+                .build();
+        conversation.getMessages().add(msg);
+        conversationRepository.save(conversation);
     }
 }

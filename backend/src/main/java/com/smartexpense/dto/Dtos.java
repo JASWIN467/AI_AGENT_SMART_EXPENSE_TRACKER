@@ -8,6 +8,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Map;
 
 public class Dtos {
 
@@ -150,6 +151,31 @@ public class Dtos {
         String answer;
         String sources;
         LocalDateTime timestamp;
+    }
+
+    // ---- AI Agent ----
+    @Data
+    public static class PendingActionDto {
+        String actionId;
+        String actionType;
+        String summary;
+        Map<String, Object> details;
+    }
+
+    @Data
+    public static class AgentChatResponse {
+        Long conversationId;
+        String answer;
+        String sources;
+        LocalDateTime timestamp;
+        PendingActionDto pendingAction;
+    }
+
+    @Data
+    public static class AgentConfirmRequest {
+        @NotBlank String actionId;
+        boolean approved;
+        Long conversationId;
     }
 
     // ---- Document ----

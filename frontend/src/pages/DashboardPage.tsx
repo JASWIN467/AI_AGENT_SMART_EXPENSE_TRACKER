@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { dashboardApi } from '../services/api';
-import { DashboardSummary, MonthlyTrend, CategoryBreakdown } from '../types';
+import type { DashboardSummary, MonthlyTrend, CategoryBreakdown } from '../types';
 import { Card, CardContent, CardHeader, Spinner } from '../components/ui';
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,

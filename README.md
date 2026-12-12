@@ -33,6 +33,7 @@ smart-expense-tracker/
 │       ├── security/         # JWT filter, UserDetailsService
 │       ├── exception/        # Global exception handler
 │       ├── rag/              # RAG pipeline (ingestion + retrieval)
+│       ├── agent/            # AI Agent (Spring AI tools, prompt, confirmation)
 │       └── analytics/        # Dashboard calculations
 ├── frontend/                 # React + Vite application
 │   └── src/
@@ -136,6 +137,9 @@ Frontend starts on `http://localhost:5173`
 | DELETE | /api/documents/{id} | Delete document |
 | POST | /api/ai/chat | AI RAG chat |
 | GET | /api/ai/history | Chat history |
+| POST | /api/agent/chat | AI Personal Finance Agent chat (tool calling + RAG) |
+| POST | /api/agent/confirm | Confirm or cancel staged agent write action |
+| GET | /api/agent/history | Agent conversation history |
 | GET | /api/reports/export/csv | Export CSV |
 | GET | /api/reports/export/pdf | Export PDF |
 

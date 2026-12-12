@@ -88,6 +88,15 @@ export const aiApi = {
   getHistory: () => api.get('/ai/history'),
 };
 
+// AI Agent
+export const agentApi = {
+  chat: (data: { question: string; conversationId?: number }) =>
+    api.post('/agent/chat', data),
+  confirm: (data: { actionId: string; approved: boolean; conversationId?: number }) =>
+    api.post('/agent/confirm', data),
+  getHistory: () => api.get('/agent/history'),
+};
+
 // Reports
 export const reportApi = {
   exportCsv: (month?: number, year?: number) =>

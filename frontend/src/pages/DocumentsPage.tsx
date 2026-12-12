@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { documentApi } from '../services/api';
-import { Document } from '../types';
+import type { Document } from '../types';
 import { Card, CardContent, Button, Badge, Toast } from '../components/ui';
 import { Upload, FileText, Trash2, CheckCircle, Clock, AlertCircle, Loader } from 'lucide-react';
 
